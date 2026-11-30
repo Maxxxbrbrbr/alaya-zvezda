@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- ВЕРСИЯ САЙТА: увеличивай значение content при КАЖДОЙ публикации обновленного index.html. -->
-<meta name="site-version" content="1.2.2">
+<meta name="site-version" content="1.2.3">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Тлеющая · Алая звезда</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20fill%3D%22%23c8402f%22%20d%3D%22M32%203%20C35%2021%2043%2029%2061%2032%20C43%2035%2035%2043%2032%2061%20C29%2043%2021%2035%203%2032%20C21%2029%2029%2021%2032%203%20Z%22%2F%3E%3C%2Fsvg%3E">
@@ -212,6 +212,18 @@ html[data-theme="sepia"] .book-ornaments{color:#8a6420}
 
 /* Иллюстрации загружаются только при переходе к нужной странице. */
 .flow img[data-src]{visibility:hidden}
+
+/* Социальные сети: приоритет Telegram, VK, YouTube, Instagram. */
+.socials{position:relative;display:flex;align-items:center;gap:5px;flex:none}
+.social-link,.social-more{display:flex;align-items:center;justify-content:center;width:27px;height:34px;color:var(--gold);background:none;border:0;padding:3px;text-decoration:none;cursor:pointer;flex:none}
+.social-link svg,.social-more svg{width:20px;height:20px;flex:none}
+.social-link:hover,.social-more:hover{color:var(--gold2);filter:drop-shadow(0 0 4px var(--gold))}
+.social-link:focus-visible,.social-more:focus-visible{outline:1px solid var(--gold);outline-offset:1px}
+.socials [hidden]{display:none}
+.social-pop{right:0;top:100%;width:158px;padding:6px;max-width:calc(100vw - 24px)}
+.social-pop .social-link{width:100%;justify-content:flex-start;gap:10px;padding:6px 10px;height:38px;font:15px Forum,serif}
+.social-pop .social-link:hover{background:rgba(214,174,92,.07);filter:none}
+@media(max-width:420px){.head{gap:6px;padding-left:10px;padding-right:10px}.socials{gap:2px}.social-link,.social-more{width:25px}.social-link svg,.social-more svg{width:18px;height:18px}.kick{letter-spacing:.12em}.head>.btn{padding:0 8px}}
 </style>
 </head>
 <body>
@@ -220,6 +232,7 @@ html[data-theme="sepia"] .book-ornaments{color:#8a6420}
   <div class="head">
     <button type="button" class="secret-star" id="secretStar" aria-label="Звезда" title="" aria-pressed="false"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 3 C35 21 43 29 61 32 C43 35 35 43 32 61 C29 43 21 35 3 32 C21 29 29 21 32 3 Z"/></svg></button>
     <span class="kick" id="kick">Алая звезда</span>
+    <div class="socials" aria-label="Социальные сети"><a class="social-link" data-social="0" href="https://t.me/max_brrrown" target="_blank" rel="noopener noreferrer" aria-label="Telegram" title="Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M22 3 2 11c-.8.3-.8 1.1 0 1.4l5 1.6 2 6c.2.6.8.7 1.2.3l3-3 5.4 4c.6.4 1.2.1 1.4-.7L24 4c.2-.9-.6-1.4-2-1ZM8 14 20 6 11 16l-1 3Z"/></svg></a><a class="social-link" data-social="1" href="https://vk.ru/max_brrrown" target="_blank" rel="noopener noreferrer" aria-label="ВКонтакте" title="ВКонтакте"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M1 5h4c.6 5 2.8 8 4.8 9V5h4v5.1C16 9 18 7 19 5h4c-.7 3-3 5.5-5 7 2.1 1.4 4.5 4 5.5 7h-4.4c-1-2.7-3-4.5-5.3-4.8V19h-1.5C5 19 1.5 13.6 1 5Z"/></svg></a><a class="social-link" data-social="2" href="https://www.youtube.com/@max_brrrown" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M23 7c-.3-2-1.3-3-3.3-3.3C16 3.3 8 3.3 4.3 3.7 2.3 4 1.3 5 1 7a36 36 0 0 0 0 10c.3 2 1.3 3 3.3 3.3 3.7.4 11.7.4 15.4 0 2-.3 3-1.3 3.3-3.3a36 36 0 0 0 0-10ZM10 8l6 4-6 4Z"/></svg></a><a class="social-link" data-social="3" href="https://www.instagram.com/max_brrrown" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2.5" y="2.5" width="19" height="19" rx="5"/><circle cx="12" cy="12" r="4.5"/></g><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg></a><button type="button" id="socialBtn" class="social-more" aria-label="Другие социальные сети" aria-expanded="false" aria-controls="social" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></button><div class="pop social-pop" id="social" hidden><a class="social-link" data-social="0" href="https://t.me/max_brrrown" target="_blank" rel="noopener noreferrer" aria-label="Telegram" title="Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M22 3 2 11c-.8.3-.8 1.1 0 1.4l5 1.6 2 6c.2.6.8.7 1.2.3l3-3 5.4 4c.6.4 1.2.1 1.4-.7L24 4c.2-.9-.6-1.4-2-1ZM8 14 20 6 11 16l-1 3Z"/></svg><span>Telegram</span></a><a class="social-link" data-social="1" href="https://vk.ru/max_brrrown" target="_blank" rel="noopener noreferrer" aria-label="ВКонтакте" title="ВКонтакте"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M1 5h4c.6 5 2.8 8 4.8 9V5h4v5.1C16 9 18 7 19 5h4c-.7 3-3 5.5-5 7 2.1 1.4 4.5 4 5.5 7h-4.4c-1-2.7-3-4.5-5.3-4.8V19h-1.5C5 19 1.5 13.6 1 5Z"/></svg><span>ВКонтакте</span></a><a class="social-link" data-social="2" href="https://www.youtube.com/@max_brrrown" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M23 7c-.3-2-1.3-3-3.3-3.3C16 3.3 8 3.3 4.3 3.7 2.3 4 1.3 5 1 7a36 36 0 0 0 0 10c.3 2 1.3 3 3.3 3.3 3.7.4 11.7.4 15.4 0 2-.3 3-1.3 3.3-3.3a36 36 0 0 0 0-10ZM10 8l6 4-6 4Z"/></svg><span>YouTube</span></a><a class="social-link" data-social="3" href="https://www.instagram.com/max_brrrown" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2.5" y="2.5" width="19" height="19" rx="5"/><circle cx="12" cy="12" r="4.5"/></g><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg><span>Instagram</span></a></div></div>
     <button type="button" class="btn" id="tocBtn" aria-expanded="false">Главы</button>
     <button type="button" class="btn" id="setBtn" style="text-transform:none;letter-spacing:.05em;font-size:15px" aria-expanded="false" aria-label="Настройки текста">Аа</button>
   </div>
@@ -545,7 +558,27 @@ document.addEventListener('keydown',function(e){if(!$('copyrightNote').hidden){
   if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();closeCopyrightNote()}
   else if(e.key==='ArrowRight'||e.key==='ArrowLeft'||e.key==='PageDown'||e.key==='PageUp'||e.key===' '){e.stopImmediatePropagation()}
 }},true);
-function pop(which){['toc','set'].forEach(function(id){var on=which===id&&$(id).hidden;$(id).hidden=!on;$(id+'Btn').setAttribute('aria-expanded',String(on))})}
+function pop(which){['toc','set','social'].forEach(function(id){var on=which===id&&$(id).hidden;$(id).hidden=!on;$(id+'Btn').setAttribute('aria-expanded',String(on))})}
+
+$('socialBtn').addEventListener('click',function(e){e.stopPropagation();pop($('social').hidden?'social':null)});
+$('social').addEventListener('click',function(e){if(e.target.closest('a'))pop(null)});
+function fitSocials(){
+ var head=document.querySelector('.head'), group=document.querySelector('.socials'), kick=$('kick'), more=$('socialBtn');
+ var links=Array.from(group.querySelectorAll(':scope > a')), menu=Array.from($('social').querySelectorAll('a'));
+ var st=getComputedStyle(head), gs=getComputedStyle(group), gap=parseFloat(st.columnGap)||0, sg=parseFloat(gs.columnGap)||0;
+ var available=head.clientWidth-parseFloat(st.paddingLeft)-parseFloat(st.paddingRight)-gap*4;
+ available-=$('secretStar').offsetWidth+$('tocBtn').offsetWidth+$('setBtn').offsetWidth;
+ var canvas=document.createElement('canvas'), ctx=canvas.getContext('2d'), ks=getComputedStyle(kick);ctx.font=ks.font;
+ var titleWidth=Math.ceil(ctx.measureText(kick.textContent.toUpperCase()).width+(parseFloat(ks.letterSpacing)||0)*kick.textContent.length);
+ available-=Math.min(titleWidth,Math.max(75,head.clientWidth*.31));
+ var w=parseFloat(getComputedStyle(links[0]).width)||27, mw=parseFloat(getComputedStyle(more).width)||w;
+ var count=4;if(4*w+3*sg>available){count=0;while(count<3&&(count+1)*(w+sg)+mw<=available)count++;}
+ links.forEach(function(a,i){a.hidden=i>=count;menu[i].hidden=i<count});more.hidden=count===4;
+ if(count===4&&!$('social').hidden)pop(null);
+}
+window.addEventListener('resize',fitSocials);if(document.fonts)document.fonts.ready.then(fitSocials);fitSocials();
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('social').hidden){pop(null);$('socialBtn').focus()}});
+
 $('tocBtn').addEventListener('click',function(e){e.stopPropagation();pop($('toc').hidden?'toc':null)});
 $('setBtn').addEventListener('click',function(e){e.stopPropagation();pop($('set').hidden?'set':null)});
 document.addEventListener('click',function(e){if(!e.target.closest('.pop'))pop(null)});
